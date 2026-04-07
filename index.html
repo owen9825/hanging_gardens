@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hanging Gardens of Brunswick</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sky: #c9e8f5;
+    --leaf: #3d6b45;
+    --bloom: #c94f7c;
+    --concrete: #e8e4de;
+    --warm-white: #f9f6f1;
+    --ink: #1c1a17;
+    --muted: #6b6460;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+  }
+
+  .hero-left {
+    background: var(--sky);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left::before {
+    content: '';
+    position: absolute;
+    bottom: -60px;
+    left: -60px;
+    width: 300px;
+    height: 300px;
+    background: rgba(201, 79, 124, 0.12);
+    border-radius: 50%;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 5vw, 72px);
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 32px;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--leaf);
+  }
+
+  .hero-desc {
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--ink);
+    max-width: 420px;
+    margin-bottom: 48px;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    background: var(--bloom);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    padding: 16px 36px;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.15s;
+    align-self: flex-start;
+  }
+
+  .hero-cta:hover {
+    background: #a83968;
+    transform: translateY(-1px);
+  }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-right img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    display: block;
+  }
+
+  .hero-badge {
+    position: absolute;
+    bottom: 40px;
+    left: -20px;
+    background: var(--warm-white);
+    padding: 20px 28px;
+    max-width: 240px;
+    box-shadow: 0 4px 32px rgba(0,0,0,0.12);
+  }
+
+  .hero-badge p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .hero-badge span {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 10px;
+  }
+
+  /* STRIP */
+  .strip {
+    background: var(--leaf);
+    color: white;
+    padding: 20px 60px;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    overflow: hidden;
+  }
+
+  .strip-item {
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    opacity: 0.9;
+  }
+
+  .strip-dot {
+    width: 4px;
+    height: 4px;
+    background: var(--bloom);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ABOUT */
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .about-images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 280px 280px;
+  }
+
+  .about-images img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .about-images img:first-child {
+    grid-column: 1 / -1;
+    height: 280px;
+  }
+
+  .about-content {
+    padding: 80px 70px;
+    background: var(--concrete);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--bloom);
+    margin-bottom: 20px;
+  }
+
+  .about-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 3vw, 48px);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 28px;
+  }
+
+  .about-content p {
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: #3a3530;
+    margin-bottom: 20px;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 40px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(0,0,0,0.12);
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--leaf);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* EXPERIENCE */
+  .experience {
+    padding: 120px 60px;
+    background: var(--warm-white);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .experience-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 80px;
+    align-items: end;
+  }
+
+  .experience-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .experience-header h2 em {
+    font-style: italic;
+    color: var(--bloom);
+  }
+
+  .experience-header p {
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--muted);
+    align-self: end;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+
+  .card {
+    padding: 40px 32px;
+    border: 1px solid rgba(0,0,0,0.1);
+    border-radius: 2px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .card:hover {
+    border-color: var(--bloom);
+    transform: translateY(-3px);
+  }
+
+  .card-icon {
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+
+  .card p {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  /* QUOTE */
+  .quote-section {
+    background: var(--leaf);
+    color: white;
+    padding: 100px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .quote-section::before {
+    content: '"';
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Playfair Display', serif;
+    font-size: 300px;
+    color: rgba(255,255,255,0.05);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .quote-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(24px, 3.5vw, 42px);
+    line-height: 1.4;
+    max-width: 800px;
+    margin: 0 auto 32px;
+    position: relative;
+  }
+
+  .quote-attr {
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+
+  /* CTA SECTION */
+  .cta-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cta-image {
+    height: 500px;
+    overflow: hidden;
+  }
+
+  .cta-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+  }
+
+  .cta-content {
+    background: var(--sky);
+    padding: 80px 70px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .cta-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 3vw, 44px);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 24px;
+  }
+
+  .cta-content p {
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--ink);
+    margin-bottom: 40px;
+    opacity: 0.85;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--bloom);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    padding: 16px 36px;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.15s;
+    align-self: flex-start;
+    margin-bottom: 16px;
+  }
+
+  .btn-primary:hover {
+    background: #a83968;
+    transform: translateY(-1px);
+  }
+
+  .cta-note {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.6);
+    padding: 48px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+  }
+
+  footer .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: white;
+  }
+
+  footer a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  footer a:hover { color: white; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero, .about, .cta-section { grid-template-columns: 1fr; }
+    .hero-left { padding: 60px 32px; min-height: 60vh; }
+    .hero-right { height: 50vh; }
+    .about-images { grid-template-rows: 220px 160px; }
+    .about-images img:first-child { height: 220px; }
+    .about-content { padding: 60px 32px; }
+    .cta-image { height: 300px; }
+    .cta-content { padding: 60px 32px; }
+    .cards { grid-template-columns: 1fr; }
+    .experience { padding: 80px 32px; }
+    .experience-header { grid-template-columns: 1fr; gap: 24px; }
+    .strip { padding: 20px 32px; gap: 32px; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Brunswick 3056, Victoria</p>
+    <h1 class="hero-title">The Hanging<br>Gardens of<br><em>Brunswick</em></h1>
+    <p class="hero-desc">Hang out with true-blue Brunswick raconteurs and experience the famous culture first hand — not through a camera lens.</p>
+    <a href="https://www.tripadvisor.com" class="hero-cta" target="_blank" rel="noopener">Find us on TripAdvisor →</a>
+  </div>
+  <div class="hero-right">
+    <img src="20251220_163952.jpg" alt="Friends enjoying drinks on the rooftop garden with Melbourne skyline behind">
+    <div class="hero-badge">
+      <p>A rooftop garden with lush flowers and spectacular views over Melbourne.</p>
+      <span>Fitzroy North / Brunswick</span>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <span class="strip-item">Rooftop Garden</span>
+  <span class="strip-dot"></span>
+  <span class="strip-item">12 Hanging Plants</span>
+  <span class="strip-dot"></span>
+  <span class="strip-item">Australian Natives</span>
+  <span class="strip-dot"></span>
+  <span class="strip-item">25 Metres Long</span>
+  <span class="strip-dot"></span>
+  <span class="strip-item">Melbourne Skyline Views</span>
+  <span class="strip-dot"></span>
+  <span class="strip-item">Inner North Originals</span>
+</div>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="about-images">
+    <img src="20251220_164001.jpg" alt="Two raconteurs laughing with Melbourne skyline panorama">
+    <img src="571802185_18538557187053673_8272935903972527698_n.jpeg" alt="Callistemon bottlebrush in bloom">
+    <img src="572353812_18538557178053673_6100195556736219536_n.jpeg" alt="Native plants in white planters">
+  </div>
+  <div class="about-content">
+    <p class="section-label">About the Gardens</p>
+    <h2>Where Melbourne's Inner North comes alive</h2>
+    <p>The Hanging Gardens are a rooftop sanctuary in Brunswick, known for their lush native flowers and spectacular panoramic views — from the local neighbourhood's terracotta rooftops all the way to the CBD skyline.</p>
+    <p>In the near future, tourists will be able to book appointments to hang out here with local Brunswick raconteurs, experiencing an authentic taste of the famous neighbourhood that no guidebook can capture.</p>
+    <div class="stats">
+      <div>
+        <div class="stat-num">12</div>
+        <div class="stat-label">Hanging plants</div>
+      </div>
+      <div>
+        <div class="stat-num">25m</div>
+        <div class="stat-label">Of garden terrace</div>
+      </div>
+      <div>
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Good conversations</div>
+      </div>
+      <div>
+        <div class="stat-num">1</div>
+        <div class="stat-label">Melbourne skyline</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience">
+  <div class="experience-header">
+    <h2>What to<br>expect on your<br><em>visit</em></h2>
+    <p>This isn't a curated tourist experience. It's a real rooftop, with real people, real drinks, and real Brunswick yarns. Come as you are.</p>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">🌿</div>
+      <h3>The Garden Itself</h3>
+      <p>A beautifully planted rooftop featuring native callistemon (bottlebrush), lush greenery, and twelve hanging planters creating a canopy of colour above the concrete and sky.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌆</div>
+      <h3>The Views</h3>
+      <p>A 360° panorama stretching from Brunswick's Victorian-era streetscapes all the way to the glittering Melbourne CBD. Best appreciated with something cold in hand.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🗣️</div>
+      <h3>The Raconteurs</h3>
+      <p>Your hosts are born-and-bred Brunswick locals with stories to tell. Get the inside word on the neighbourhood — the hidden gems, the history, and the honest opinions no tourist map will give you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote-section">
+  <p class="quote-text">"An authentic taste of the famous neighbourhood — experienced, not observed."</p>
+  <p class="quote-attr">The Hanging Gardens of Brunswick</p>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-image">
+    <img src="20251220_163956.jpg" alt="Laughing on the rooftop terrace with city views">
+  </div>
+  <div class="cta-content">
+    <p class="section-label">Book a Visit</p>
+    <h2>Ready to see Brunswick from above?</h2>
+    <p>Find us on TripAdvisor to see our listing, read reviews, and book your rooftop experience with the locals who know this neighbourhood best.</p>
+    <a href="https://www.tripadvisor.com" class="btn-primary" target="_blank" rel="noopener">View on TripAdvisor →</a>
+    <p class="cta-note">Brunswick 3056, Victoria, Australia</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-brand">The Hanging Gardens of Brunswick</span>
+  <span>Brunswick 3056 · Victoria · Australia</span>
+  <a href="https://www.tripadvisor.com" target="_blank" rel="noopener">TripAdvisor →</a>
+</footer>
+
+</body>
+</html>
