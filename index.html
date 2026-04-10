@@ -509,9 +509,9 @@
     opacity: 0.85;
   }
 
-  .hrule-image {
-    max-height: 157px;  /* This is derived from `strip` */
-    object-fit: cover;
+  .background-concrete {
+    background: rgba(200,200,200,0.65);
+    padding: 30px 10px;
   }
 
   .btn-primary {
@@ -534,12 +534,6 @@
     background: #a83968;
     transform: translateY(-1px);
     box-shadow: 0 0 24px 6px rgba(255,255,255,0.6);
-  }
-
-  .cta-note {
-    font-size: 13px;
-    color: var(--muted);
-    font-weight: 300;
   }
 
   /* FOOTER */
@@ -569,19 +563,40 @@
   footer a:hover { color: white; }
 
   /* RESPONSIVE */
+  .about-img-mobile-party { display: none; }
+
+  .strip--marquee-mobile .strip-track { animation: none; }
+  .strip--marquee-mobile .strip-track[aria-hidden="true"] { display: none; }
+
   @media (max-width: 900px) {
     .hero, .about, .cta-section { grid-template-columns: 1fr; }
     .hero-left { padding: 60px 32px; min-height: 60vh; }
     .hero-right { height: 50vh; object-position: left center; }
     .about-images { min-height: 400px; }
     .about-img-row:first-child img { object-position: center 32%; }
+    .about-img-row--party { display: none; }
+    .about-img-mobile-party {
+      display: block;
+      height: 280px;
+      overflow: hidden;
+    }
+    .about-img-mobile-party img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
     .about-content { padding: 60px 32px; }
     .cta-image { min-height: 300px; }
     .cta-content { padding: 60px 32px; }
     .cards { grid-template-columns: 1fr; }
     .experience { padding: 80px 32px; }
     .experience-header { grid-template-columns: 1fr; gap: 24px; }
+    .background-concrete { padding: 10px 10px; }
     .strip { padding: 20px 32px; gap: 32px; }
+    .strip--marquee-mobile { padding: 0; gap: 0; }
+    .strip--marquee-mobile .strip-track { animation: marquee 240s linear infinite; flex-shrink: 0; }
+    .strip--marquee-mobile .strip-track[aria-hidden="true"] { display: flex; }
     footer { flex-direction: column; gap: 16px; text-align: center; }
   }
 </style>
@@ -606,18 +621,33 @@
 </section>
 
 <!-- STRIP -->
-<div class="strip">
-  <span class="strip-item">Rooftop Garden</span>
-  <span class="strip-dot"></span>
-  <span class="strip-item">15 Hanging Plants</span>
-  <span class="strip-dot"></span>
-  <span class="strip-item">Australian Natives</span>
-  <span class="strip-dot"></span>
-  <span class="strip-item">25 Metres Long</span>
-  <span class="strip-dot"></span>
-  <span class="strip-item">Melbourne Skyline Views</span>
-  <span class="strip-dot"></span>
-  <span class="strip-item">Inner North Originals</span>
+<div class="strip strip--marquee-mobile">
+  <div class="strip-track">
+    <span class="strip-item">Rooftop Garden</span>
+    <span class="strip-dot"></span>
+    <span class="strip-item">15 Hanging Plants</span>
+    <span class="strip-dot"></span>
+    <span class="strip-item">Australian Natives</span>
+    <span class="strip-dot"></span>
+    <span class="strip-item">25 Metres Long</span>
+    <span class="strip-dot"></span>
+    <span class="strip-item">Melbourne Skyline Views</span>
+    <span class="strip-dot"></span>
+    <span class="strip-item">Inner North Originals</span>
+  </div>
+  <div class="strip-track" aria-hidden="true">
+    <span class="strip-item">Rooftop Garden</span>
+    <span class="strip-dot"></span>
+    <span class="strip-item">15 Hanging Plants</span>
+    <span class="strip-dot"></span>
+    <span class="strip-item">Australian Natives</span>
+    <span class="strip-dot"></span>
+    <span class="strip-item">25 Metres Long</span>
+    <span class="strip-dot"></span>
+    <span class="strip-item">Melbourne Skyline Views</span>
+    <span class="strip-dot"></span>
+    <span class="strip-item">Inner North Originals</span>
+  </div>
 </div>
 
 <!-- ABOUT -->
@@ -661,6 +691,9 @@
         <div class="stat-label">Good conversations</div>
       </div>
     </div>
+  </div>
+  <div class="about-img-mobile-party">
+    <img src="/images/party.webp" alt="Party on the rooftop garden">
   </div>
 </section>
 <div class="strip strip--marquee">
@@ -719,7 +752,7 @@
 <section class="experience">
   <div class="experience-header">
     <h2>What to<br>expect on your<br><em>visit</em></h2>
-    <p>This isn't a contrived tourist experience. It's a real rooftop, with real people, real drinks, and real Brunswick yarns. Come as you are.</p>
+    <p class="background-concrete">This isn't a contrived tourist experience. It's a real rooftop, with real people, real drinks, and real Brunswick yarns. Come as you are.</p>
   </div>
   <div class="cards">
     <div class="card">
