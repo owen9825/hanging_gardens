@@ -12,13 +12,15 @@
     --sky: #c9e8f5;
     --leaf: #225b37;
     --bloom: #d55383;
-    --concrete: #e8e4de;
+    --concrete: #6f6f6f;
     --warm-white: #f9f6f1;
     --ink: #1c1a17;
-    --muted: #6b6460;
+    --muted: #4c433d;
   }
 
   html { scroll-behavior: smooth; }
+
+  h1, h2, h3 { text-shadow: 0 0 35px rgba(255,255,255,0.75); }
 
   body {
     font-family: 'DM Sans', sans-serif;
@@ -104,13 +106,14 @@
     padding: 16px 36px;
     text-decoration: none;
     border-radius: 2px;
-    transition: background 0.2s, transform 0.15s;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.1s;
     align-self: flex-start;
   }
 
   .hero-cta:hover {
     background: #a83968;
     transform: translateY(-1px);
+    box-shadow: 0 0 24px 6px rgba(255,255,255,0.6);
   }
 
   .hero-right {
@@ -373,7 +376,7 @@
 
   .card {
     padding: 40px 32px;
-    border: 1px solid rgba(0,0,0,0.1);
+    border: 2px solid rgba(0,0,0,0.1);
     border-radius: 2px;
     background: rgba(255,255,255,0.85);
     backdrop-filter: blur(4px);
@@ -415,7 +418,7 @@
   }
 
   .quote-section::before {
-    content: '"';
+    content: '“';
     position: absolute;
     top: -40px;
     left: 50%;
@@ -522,7 +525,7 @@
     padding: 16px 36px;
     text-decoration: none;
     border-radius: 2px;
-    transition: background 0.2s, transform 0.15s;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.3s;
     align-self: flex-start;
     margin-bottom: 16px;
   }
@@ -530,6 +533,7 @@
   .btn-primary:hover {
     background: #a83968;
     transform: translateY(-1px);
+    box-shadow: 0 0 24px 6px rgba(255,255,255,0.6);
   }
 
   .cta-note {
@@ -540,7 +544,7 @@
 
   /* FOOTER */
   footer {
-    background: var(--ink);
+    background: var(--concrete);
     color: rgba(255,255,255,0.6);
     padding: 48px 60px;
     display: flex;
@@ -635,7 +639,7 @@
   </div>
   <div class="about-content">
     <p class="section-label">About the Gardens</p>
-    <h2>Where Melbourne's Inner North comes alive</h2>
+    <h2>Where Melbourne's Inner North <i>comes alive</i></h2>
     <p>The Hanging Gardens is a rooftop sanctuary in Brunswick, known for its lush native flowers and spectacular panoramic views — from the local neighbourhood's terracotta rooftops all the way to the CBD skyline.</p>
     <p>Come rain or shine − the gardens inside are just as lush an abundant as outside.</p>
     <p>Book a slot to hang out here with local Brunswick raconteurs, experiencing an authentic taste of the famous neighbourhood that no guidebook can capture.</p>
@@ -739,7 +743,7 @@
 
 <!-- QUOTE -->
 <section class="quote-section">
-  <p class="quote-text">"An authentic taste of the famous neighbourhood — experienced, not observed."</p>
+  <p class="quote-text">An authentic taste of the famous neighbourhood — experienced, not observed.</p>
   <p class="quote-attr">The Hanging Gardens of Brunswick</p>
 </section>
 
