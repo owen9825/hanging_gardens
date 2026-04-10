@@ -181,6 +181,25 @@
     flex-shrink: 0;
   }
 
+  .strip--marquee {
+    padding: 0;
+    gap: 0;
+  }
+
+  .strip-track {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    padding: 20px 60px;
+    flex-shrink: 0;
+    animation: marquee 240s linear infinite;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-100%); }
+  }
+
   /* ABOUT */
   .about {
     display: grid;
@@ -618,7 +637,7 @@
     <p class="section-label">About the Gardens</p>
     <h2>Where Melbourne's Inner North comes alive</h2>
     <p>The Hanging Gardens is a rooftop sanctuary in Brunswick, known for its lush native flowers and spectacular panoramic views — from the local neighbourhood's terracotta rooftops all the way to the CBD skyline.</p>
-    <p>Come rain or shine − the inside gardens are just as lush an abundant as outside.</p>
+    <p>Come rain or shine − the gardens inside are just as lush an abundant as outside.</p>
     <p>Book a slot to hang out here with local Brunswick raconteurs, experiencing an authentic taste of the famous neighbourhood that no guidebook can capture.</p>
     <div class="stats">
       <div>
@@ -640,25 +659,55 @@
     </div>
   </div>
 </section>
-<div class="strip">
-  <span class="strip-item">Acacia baileyana purpurea</span>
-  <span class="strip-dot"></span>
-  <span class="strip-item">Agonis flexuosa</span>
-  <span class="strip-dot"></span>
-  <span class="strip-item">Banksia Spinulosa</span>
-  <span class="strip-dot"></span>
-  <span class="strip-item">Callistemon Purple Cloud</span>
-  <span class="strip-dot"></span>
-  <span class="strip-item">Grevillea Peaches and Cream</span>
-  <span class="strip-dot"></span>
-  <span class="strip-item">Melaleuca Fulgens</span>
-  <span class="strip-dot"></span>
-  <span class="strip-item">Thyrptomene Saxicola</span>
-  <span class="strip-dot"></span>
-  <span class="strip-item">Scleranthus Biflorus</span>
-  <span class="strip-dot"></span>
-  <span class="strip-item">Westringia Fruticosa</span>
-  <span class="strip-dot"></span>
+<div class="strip strip--marquee">
+  <div class="strip-track">
+    <span class="strip-item">Acacia baileyana purpurea</span>
+    <span class="strip-dot"></span>
+    <span class="strip-item">Agonis flexuosa</span>
+    <span class="strip-dot"></span>
+    <span class="strip-item">Banksia Spinulosa</span>
+    <span class="strip-dot"></span>
+    <span class="strip-item">Callistemon Purple Cloud</span>
+    <span class="strip-dot"></span>
+    <span class="strip-item">Grevillea Peaches and Cream</span>
+    <span class="strip-dot"></span>
+    <span class="strip-item">Hardenbergia Comptoniana</span>
+    <span class="strip-dot"></span>
+    <span class="strip-item">Hardenbergia Free N' Easy</span>
+    <span class="strip-dot"></span>
+    <span class="strip-item">Hardenbergia Perbrevidens</span>
+    <span class="strip-dot"></span>
+    <span class="strip-item">Hardenbergia Violacea</span>
+    <span class="strip-dot"></span>
+    <span class="strip-item">Melaleuca Fulgens</span>
+    <span class="strip-dot"></span>
+    <span class="strip-item">Thyrptomene Saxicola</span>
+    <span class="strip-dot"></span>
+    <span class="strip-item">Scleranthus Biflorus</span>
+    <span class="strip-dot"></span>
+    <span class="strip-item">Westringia Fruticosa</span>
+    <span class="strip-dot"></span>
+  </div>
+  <div class="strip-track" aria-hidden="true">
+    <span class="strip-item">Acacia baileyana purpurea</span>
+    <span class="strip-dot"></span>
+    <span class="strip-item">Agonis flexuosa</span>
+    <span class="strip-dot"></span>
+    <span class="strip-item">Banksia Spinulosa</span>
+    <span class="strip-dot"></span>
+    <span class="strip-item">Callistemon Purple Cloud</span>
+    <span class="strip-dot"></span>
+    <span class="strip-item">Grevillea Peaches and Cream</span>
+    <span class="strip-dot"></span>
+    <span class="strip-item">Melaleuca Fulgens</span>
+    <span class="strip-dot"></span>
+    <span class="strip-item">Thyrptomene Saxicola</span>
+    <span class="strip-dot"></span>
+    <span class="strip-item">Scleranthus Biflorus</span>
+    <span class="strip-dot"></span>
+    <span class="strip-item">Westringia Fruticosa</span>
+    <span class="strip-dot"></span>
+  </div>
 </div>
 
 <!-- EXPERIENCE -->
