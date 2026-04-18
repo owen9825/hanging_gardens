@@ -19,3 +19,6 @@ aws s3 sync dist/ "s3://$BUCKET" --delete \
   --exclude "*"
 
 echo "Uploaded built files to http://$BUCKET.s3-website-us-east-1.amazonaws.com"
+
+echo "Invalidating CloudFront cache…"
+aws cloudfront create-invalidation --distribution-id EVM4O351NWJ6T --paths "/index.html"
